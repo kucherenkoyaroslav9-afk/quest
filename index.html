@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HTML </title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #b3e5fc, #e1bee7);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #333;
+  }
+  header {
+    background-color: #4a148c;
+    color: white;
+    padding: 20px;
+  }
+  main {
+    padding: 20px;
+  }
+  .task {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+  }
+  textarea {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    border: 2px solid #4a148c;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+  button {
+    background-color: #7b1fa2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+    background-color: #9c27b0;
+  }
+  .hidden { display: none; }
+  .success {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+  .error {
+    color: #c62828;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🌟 «Врятуй Веб-Світ!»</h1>
+    <p>Допоможи герою відновити сторінку, виконуючи завдання HTML!</p>
+  </header>
+
+  <main>
+    <div class="task" id="task1">
+      <h2>Рівень 1: Загублений Заголовок 🏰</h2>
+      <p>О ні! Сторінка втратила свій головний заголовок! Додай його, щоб відновити баланс у Веб-Світі.</p>
+      <p><strong>Завдання:</strong> Створи заголовок <code>&lt;h1&gt;</code> із текстом <em>Привіт, HTML!</em></p>
+      <textarea id="code1" placeholder="Напиши тут свій HTML..."></textarea><br>
+      <button onclick="checkTask(1)">Перевірити</button>
+      <p id="result1"></p>
+    </div>
+
+    <div class="task hidden" id="task2">
+      <h2>Рівень 2: Магічна Кнопка 🔮</h2>
+      <p>Щоб перейти далі, створи чарівну кнопку, яка відкриє ворота у наступний світ.</p>
+      <p><strong>Завдання:</strong> Додай кнопку <code>&lt;button&gt;</code> з текстом <em>Натисни мене!</em></p>
+      <textarea id="code2" placeholder="Напиши тут свій HTML..."></textarea><br>
+      <button onclick="checkTask(2)">Перевірити</button>
+      <p id="result2"></p>
+    </div>
+
+    <div class="task hidden" id="task3">
+      <h2>Фінал: Корона Сторінки 👑</h2>
+      <p>Ти майже переміг! Залишилось додати чарівне посилання, яке веде до слави.</p>
+      <p><strong>Завдання:</strong> Створи посилання <code>&lt;a&gt;</code> з текстом <em>Мій сайт</em> і атрибутом <code>href="https://example.com"</code>.</p>
+      <textarea id="code3" placeholder="Напиши тут свій HTML..."></textarea><br>
+      <button onclick="checkTask(3)">Перевірити</button>
+      <p id="result3"></p>
+    </div>
+
+    <div class="task hidden" id="end">
+      <h2>🎉 Вітаємо!</h2>
+      <p>Ти врятував Веб-Світ і довів, що можеш творити дива за допомогою HTML!</p>
+    </div>
+  </main>
+
+<script>
+function checkTask(n) {
+  const code = document.getElementById('code' + n).value.trim();
+  const result = document.getElementById('result' + n);
+
+  let success = false;
+
+  if (n === 1 && /<h1>\s*Привіт, HTML!\s*<\/h1>/i.test(code)) success = true;
+  if (n === 2 && /<button>\s*Натисни мене!\s*<\/button>/i.test(code)) success = true;
+  if (n === 3 && /<a[^>]*href\s*=\s*"https:\/\/example\.com"[^>]*>\s*Мій сайт\s*<\/a>/i.test(code)) success = true;
+
+  if (success) {
+    result.innerHTML = '<span class="success">✅ Супер! Завдання виконано!</span>';
+    document.getElementById('task' + n).classList.add('hidden');
+    const next = document.getElementById('task' + (n + 1));
+    if (next) next.classList.remove('hidden');
+    else document.getElementById('end').classList.remove('hidden');
+  } else {
+    result.innerHTML = '<span class="error">❌ Ой! Спробуй ще раз!</span>';
+  }
+}
+</script>
+</body>
+</html>
